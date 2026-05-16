@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Moderne avec Transitions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa502);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ff5252, #ff9800);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: scale(0.8);
+            opacity: 0;
+            animation: modalSlideIn 0.5s forwards;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalSlideIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #333;
+            float: right;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            margin: -15px -15px 15px 15px;
+        }
+
+        .close:hover {
+            background: #ff5252;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            color: #ff5252;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .modal-body {
+            color: #333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .modal-footer {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: linear-gradient(45deg, #f44336, #ff5722);
+            color: white;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Animation pour les boutons */
+        .modal-btn:nth-child(1) {
+            animation: buttonSlideIn 0.5s 0.2s forwards;
+            opacity: 0;
+        }
+
+        .modal-btn:nth-child(2) {
+            animation: buttonSlideIn 0.5s 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes buttonSlideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .modal-content {
+                margin: 20% auto;
+                padding: 20px;
+            }
+            
+            .modal-header h2 {
+                font-size: 24px;
+            }
+            
+            .modal-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Modal Moderne avec Transitions</h1>
+        <p>Clique sur le bouton pour voir le modal</p>
+        <button id="openModal" class="btn">Ouvrir le Modal</button>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2>✨ Bienvenue dans le Modal Moderne ! ✨</h2>
+            </div>
+            <div class="modal-body">
+                <p>Ce modal utilise des transitions fluides et des animations modernes avec des couleurs vives.</p>
+                <p>Les éléments s'animent avec des effets de :</p>
+                <ul style="text-align: left; margin: 15px 0;">
+                    <li>✨ Fade in/out</li>
+                    <li>🔄 Scale et transform</li>
+                    <li>🎨 Dégradés et ombres</li>
+                    <li>⚡ Transitions CSS</li>
+                </ul>
+                <p>Essayez de cliquer sur les boutons pour voir les effets !</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn confirm-btn">Confirmer</button>
+                <button class="modal-btn cancel-btn">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Récupération des éléments
+        var modal = document.getElementById("myModal");
+        var btn = document.getElementById("openModal");
+        var span = document.getElementsByClassName("close")[0];
+
+        // Lorsque l'utilisateur clique sur le bouton, ouvrir le modal
+        btn.onclick = function() {
+            modal.style.display = "block";
+            // Ajouter une classe pour activer les animations
+            modal.classList.add('active');
+        }
+
+        // Lorsque l'utilisateur clique sur <span> (x), fermer le modal
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Lorsque l'utilisateur clique en dehors du modal, fermer le modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Ajouter des événements pour les boutons du modal
+        document.querySelector('.confirm-btn').onclick = function() {
+            alert('Action confirmée !');
+        }
+
+        document.querySelector('.cancel-btn').onclick = function() {
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résumé JavaScript - Cours de Julien</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .site-header {
+      background: #020617;
+      padding: 25px 30px;
+      border-bottom: 2px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    header h1 {
+      color: #38bdf8;
+      margin: 0 0 10px;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      background: #38bdf8;
+      color: #020617;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .control-btn:hover {
+      background: #0ea5e9;
+      transform: translateY(-2px);
+    }
+
+    .layout {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px;
+      display: block;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0;
+    }
+
+    section {
+      background: #1e293b;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 15px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      scroll-margin-top: 140px;
+      transition: background 0.3s ease, color 0.3s ease, border 0.3s ease;
+    }
+
+    h2 {
+      color: #38bdf8;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: #93c5fd;
+    }
+
+    code, pre {
+      background: #020617;
+      color: #d1fae5;
+      border-radius: 10px;
+    }
+
+    pre {
+      padding: 15px;
+      overflow-x: auto;
+      border: 1px solid #334155;
+    }
+
+    .important {
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+
+    ul {
+      padding-left: 25px;
+    }
+
+    .toc {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 0 18px 18px 0;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: -340px;
+      width: 320px;
+      height: 100vh;
+      max-height: none;
+      overflow-y: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      z-index: 1000;
+      transition: left 0.3s ease, background 0.3s ease, border 0.3s ease;
+    }
+
+    .toc.active {
+      left: 0;
+    }
+
+    .toc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .toc h2 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #38bdf8;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-list a {
+      color: #e5e7eb;
+      text-decoration: none;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      background: #38bdf8;
+      color: #020617;
+      transform: translateX(4px);
+    }
+
+    .toc-close {
+      display: block;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .overlay {
+      display: none;
+    }
+
+    .overlay.active {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 999;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #020617;
+      color: #94a3b8;
+    }
+
+    /* Mode clair */
+
+    body.light-mode {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    body.light-mode .site-header,
+    body.light-mode footer {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #2563eb;
+    }
+
+    body.light-mode header p {
+      color: #475569;
+    }
+
+    body.light-mode header h1,
+    body.light-mode h2,
+    body.light-mode .toc h2 {
+      color: #2563eb;
+    }
+
+    body.light-mode h3 {
+      color: #1d4ed8;
+    }
+
+    body.light-mode section,
+    body.light-mode .toc {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    body.light-mode code,
+    body.light-mode pre {
+      background: #e2e8f0;
+      color: #064e3b;
+      border-color: #cbd5e1;
+    }
+
+    body.light-mode .important {
+      background: #f8fafc;
+      border-left-color: #2563eb;
+    }
+
+    body.light-mode .toc-list a {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    body.light-mode .toc-list a:hover,
+    body.light-mode .toc-list a.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    body.light-mode .control-btn {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    body.light-mode .control-btn:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 1000px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .layout {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        padding: 20px;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .control-btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 18px;
+        scroll-margin-top: 190px;
+      }
+
+      pre {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-content">
+    <div>
+      <h1>Résumé JavaScript & DOM</h1>
+      <p>Cours résumé pour réviser les bases, le DOM, les tableaux, les objets et le localStorage.</p>
+    </div>
+
+    <div class="header-actions">
+      <button id="menuBtn" class="control-btn" aria-label="Ouvrir le sommaire">☰ Sommaire</button>
+      <button id="themeBtn" class="control-btn" aria-label="Changer le thème">☀️ Mode clair</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside id="toc" class="toc">
+    <div class="toc-header">
+      <h2>Table des matières</h2>
+      <button id="closeToc" class="toc-close" aria-label="Fermer le sommaire">✖</button>
+    </div>
+
+    <nav id="tocList" class="toc-list"></nav>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <main id="contenu">
+
+  <section>
+    <h2>1. Les variables</h2>
+    <p>Une variable sert à stocker une valeur : un texte, un nombre, un tableau, un objet, etc.</p>
+
+<pre><code>let prenom = "Julien";
+let age = 40;
+
+console.log(prenom);
+console.log(age);</code></pre>
+
+    <div class="important">
+      <strong>À retenir :</strong> avec <code>let</code>, tu peux modifier la valeur plus tard.
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Les conditions</h2>
+    <p>Une condition permet d’exécuter du code seulement si une situation est vraie.</p>
+
+<pre><code>let age = 18;
+
+if (age >= 18) {
+  console.log("Majeur");
+} else {
+  console.log("Mineur");
+}</code></pre>
+
+    <p>Pour tester si un nombre est pair :</p>
+
+<pre><code>let nombre = 10;
+
+if (nombre % 2 === 0) {
+  console.log("Pair");
+} else {
+  console.log("Impair");
+}</code></pre>
+
+    <div class="important">
+      Utilise de préférence <code>===</code> au lieu de <code>==</code>.
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Les boucles</h2>
+    <p>Une boucle permet de répéter une action plusieurs fois.</p>
+
+<pre><code>for (let i = 1; i <= 10; i++) {
+  console.log(i);
+}</code></pre>
+
+    <p>Avec un tableau :</p>
+
+<pre><code>let fruits = ["pomme", "banane", "orange"];
+
+fruits.forEach(fruit => {
+  console.log(fruit);
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>4. Les fonctions</h2>
+    <p>Une fonction permet de réutiliser du code.</p>
+
+<pre><code>function addition(a, b) {
+  return a + b;
+}
+
+let resultat = addition(4, 7);
+console.log(resultat);</code></pre>
+
+    <h3>Différence entre console.log et return</h3>
+
+<pre><code>function carre(nombre) {
+  return nombre * nombre;
+}
+
+let resultatCarre = carre(5);
+console.log(resultatCarre);</code></pre>
+
+    <div class="important">
+      <code>console.log()</code> affiche une valeur.  
+      <br>
+      <code>return</code> renvoie une valeur pour pouvoir la réutiliser.
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Les tableaux</h2>
+    <p>Un tableau permet de stocker plusieurs valeurs.</p>
+
+<pre><code>let nombres = [2, 5, 8, 10, 3];
+
+let total = 0;
+
+for (let i = 0; i < nombres.length; i++) {
+  total += nombres[i];
+}
+
+console.log(total);</code></pre>
+  </section>
+
+  <section>
+    <h2>6. Les objets</h2>
+    <p>Un objet permet de regrouper plusieurs informations ensemble.</p>
+
+<pre><code>let depense = {
+  nom: "Courses",
+  montant: 25
+};
+
+console.log(depense.nom);
+console.log(depense.montant);</code></pre>
+
+    <p>Un tableau d’objets :</p>
+
+<pre><code>let depenses = [
+  { nom: "Courses", montant: 25 },
+  { nom: "Essence", montant: 40 },
+  { nom: "Pain", montant: 2 }
+];
+
+depenses.forEach(depense => {
+  console.log(depense.nom);
+  console.log(depense.montant);
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>7. Le DOM</h2>
+    <p>Le DOM permet à JavaScript de modifier une page HTML.</p>
+
+<pre><code>&lt;h2 id="titre"&gt;Ancien titre&lt;/h2&gt;</code></pre>
+
+<pre><code>const titre = document.getElementById("titre");
+
+titre.textContent = "Nouveau titre avec JavaScript";</code></pre>
+
+    <div class="important">
+      <code>document.getElementById()</code> sert à récupérer un élément HTML grâce à son id.
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Les événements</h2>
+    <p>Un événement permet de réagir à une action de l’utilisateur, par exemple un clic.</p>
+
+<pre><code>&lt;button id="btn"&gt;Clique-moi&lt;/button&gt;
+&lt;p id="message"&gt;&lt;/p&gt;</code></pre>
+
+<pre><code>const btn = document.getElementById("btn");
+const message = document.getElementById("message");
+
+btn.addEventListener("click", () => {
+  message.textContent = "Bravo Julien, tu as cliqué !";
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>9. Les inputs</h2>
+    <p>Pour récupérer ce que l’utilisateur écrit dans un input, on utilise <code>.value</code>.</p>
+
+<pre><code>&lt;input type="text" id="prenom"&gt;
+&lt;button id="valider"&gt;Valider&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;</code></pre>
+
+<pre><code>const input = document.getElementById("prenom");
+const valider = document.getElementById("valider");
+const resultat = document.getElementById("resultat");
+
+valider.addEventListener("click", () => {
+  const prenom = input.value.trim();
+
+  if (prenom === "") {
+    resultat.textContent = "Entre ton prénom";
+  } else {
+    resultat.textContent = `Bonjour ${prenom}`;
+  }
+});</code></pre>
+
+    <div class="important">
+      <code>trim()</code> enlève les espaces au début et à la fin.
+    </div>
+  </section>
+
+  <section>
+    <h2>10. Créer des éléments HTML avec JavaScript</h2>
+    <p>On peut créer des éléments HTML directement avec JavaScript.</p>
+
+<pre><code>const li = document.createElement("li");
+li.textContent = "Nouvelle tâche";
+
+const bouton = document.createElement("button");
+bouton.textContent = "X";
+
+li.appendChild(bouton);
+liste.appendChild(li);</code></pre>
+
+    <p>Pour supprimer un élément :</p>
+
+<pre><code>bouton.addEventListener("click", () => {
+  li.remove();
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>11. localStorage</h2>
+    <p>Le <code>localStorage</code> permet de sauvegarder des données dans le navigateur.</p>
+
+    <h3>Sauvegarder</h3>
+
+<pre><code>let depenses = [
+  { nom: "Courses", montant: 25 }
+];
+
+localStorage.setItem("depenses", JSON.stringify(depenses));</code></pre>
+
+    <h3>Récupérer</h3>
+
+<pre><code>let depenses = JSON.parse(localStorage.getItem("depenses")) || [];</code></pre>
+
+    <div class="important">
+      <code>JSON.stringify()</code> transforme un tableau ou objet en texte.  
+      <br>
+      <code>JSON.parse()</code> transforme le texte récupéré en tableau ou objet.
+    </div>
+  </section>
+
+  <section>
+    <h2>12. Supprimer une dépense précise</h2>
+    <p>Quand tu affiches un tableau avec <code>forEach</code>, tu peux récupérer l’index de chaque élément.</p>
+
+<pre><code>depenses.forEach((depense, index) => {
+  const li = document.createElement("li");
+  const btn = document.createElement("button");
+
+  li.textContent = `${depense.nom} - ${depense.montant} € `;
+  btn.textContent = "X";
+
+  btn.addEventListener("click", () => {
+    depenses.splice(index, 1);
+    afficherDepenses();
+  });
+
+  li.appendChild(btn);
+  listeDepenses.appendChild(li);
+});</code></pre>
+
+    <div class="important">
+      <code>splice(index, 1)</code> supprime l’élément du tableau à l’index choisi.
+    </div>
+  </section>
+
+  <section>
+    <h2>13. Calculer un total</h2>
+    <p>Pour calculer le total des dépenses, on parcourt le tableau et on additionne les montants.</p>
+
+<pre><code>function calculTotal() {
+  let total = 0;
+
+  depenses.forEach(depense => {
+    total += depense.montant;
+  });
+
+  return total;
+}</code></pre>
+
+    <p>Afficher le total :</p>
+
+<pre><code>totalDepenses.textContent = calculTotal();</code></pre>
+  </section>
+
+  <section>
+  <h2>14. map() et filter()</h2>
+
+  <p>
+    <code>map()</code> et <code>filter()</code> sont deux méthodes très utiles pour travailler avec les tableaux.
+    Elles créent un nouveau tableau sans modifier directement le tableau d'origine.
+  </p>
+
+  <h3>map() : transformer un tableau</h3>
+
+  <p>
+    <code>map()</code> sert à transformer chaque élément d’un tableau.
+    Le nouveau tableau aura généralement le même nombre d’éléments.
+  </p>
+
+<pre><code>const nombres = [1, 2, 3, 4];
+
+const doubles = nombres.map(nombre => nombre * 2);
+
+console.log(doubles);</code></pre>
+
+  <p>Résultat :</p>
+
+<pre><code>[2, 4, 6, 8]</code></pre>
+
+  <div class="important">
+    <strong>À retenir :</strong>  
+    <code>map()</code> sert à transformer les éléments d’un tableau.
+  </div>
+
+  <h3>filter() : filtrer un tableau</h3>
+
+  <p>
+    <code>filter()</code> sert à garder seulement les éléments qui respectent une condition.
+  </p>
+
+<pre><code>const nombres = [1, 2, 3, 4, 5, 6];
+
+const nombresPairs = nombres.filter(nombre => nombre % 2 === 0);
+
+console.log(nombresPairs);</code></pre>
+
+  <p>Résultat :</p>
+
+<pre><code>[2, 4, 6]</code></pre>
+
+  <div class="important">
+    <strong>À retenir :</strong>  
+    <code>filter()</code> sert à sélectionner seulement certains éléments.
+  </div>
+
+  <h3>Exemple avec un tableau d’objets</h3>
+
+<pre><code>const depenses = [
+  { nom: "Courses", montant: 80 },
+  { nom: "Essence", montant: 60 },
+  { nom: "Restaurant", montant: 35 },
+  { nom: "Loyer", montant: 600 }
+];</code></pre>
+
+  <p>Récupérer seulement les noms avec <code>map()</code> :</p>
+
+<pre><code>const nomsDepenses = depenses.map(depense => depense.nom);
+
+console.log(nomsDepenses);</code></pre>
+
+  <p>Résultat :</p>
+
+<pre><code>["Courses", "Essence", "Restaurant", "Loyer"]</code></pre>
+
+  <p>Garder seulement les grosses dépenses avec <code>filter()</code> :</p>
+
+<pre><code>const grossesDepenses = depenses.filter(depense => depense.montant >= 100);
+
+console.log(grossesDepenses);</code></pre>
+
+  <p>Résultat :</p>
+
+<pre><code>[
+  { nom: "Loyer", montant: 600 }
+]</code></pre>
+
+  <h3>Combiner filter() et map()</h3>
+
+  <p>
+    On peut d’abord filtrer les données, puis les transformer.
+    Par exemple, récupérer seulement les noms des grosses dépenses :
+  </p>
+
+<pre><code>const nomsGrossesDepenses = depenses
+  .filter(depense => depense.montant >= 100)
+  .map(depense => depense.nom);
+
+console.log(nomsGrossesDepenses);</code></pre>
+
+  <p>Résultat :</p>
+
+<pre><code>["Loyer"]</code></pre>
+
+  <div class="important">
+    <strong>Résumé simple :</strong>
+    <br>
+    <code>map()</code> = je transforme les éléments.
+    <br>
+    <code>filter()</code> = je garde seulement les éléments qui m’intéressent.
+  </div>
+</section>
+
+  <section>
+    <h2>15. Structure propre d’une mini-application</h2>
+    <p>Pour une Todo List ou une gestion de dépenses, la meilleure organisation est :</p>
+
+<pre><code>let depenses = JSON.parse(localStorage.getItem("depenses")) || [];
+
+function sauvegarder() {
+  localStorage.setItem("depenses", JSON.stringify(depenses));
+}
+
+function calculTotal() {
+  let total = 0;
+
+  depenses.forEach(depense => {
+    total += depense.montant;
+  });
+
+  return total;
+}
+
+function afficherDepenses() {
+  listeDepenses.innerHTML = "";
+
+  depenses.forEach((depense, index) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+
+    li.textContent = `${depense.nom} - ${depense.montant} € `;
+    btn.textContent = "X";
+
+    btn.addEventListener("click", () => {
+      depenses.splice(index, 1);
+      sauvegarder();
+      afficherDepenses();
+    });
+
+    li.appendChild(btn);
+    listeDepenses.appendChild(li);
+  });
+
+  totalDepenses.textContent = calculTotal();
+}</code></pre>
+
+    <div class="important">
+      La bonne logique :  
+      <br>
+      <strong>données → sauvegarde → affichage → recalcul</strong>
+    </div>
+  </section>
+
+  <section>
+    <h2>16. Ce que tu dois retenir</h2>
+
+    <ul>
+      <li>Une variable stocke une valeur.</li>
+      <li>Une condition permet de tester une situation.</li>
+      <li>Une boucle permet de répéter une action.</li>
+      <li>Une fonction permet d’organiser le code.</li>
+      <li>Un tableau stocke plusieurs valeurs.</li>
+      <li>Un objet stocke plusieurs informations liées.</li>
+      <li>Le DOM permet de modifier la page HTML.</li>
+      <li><code>addEventListener</code> permet d’écouter un clic.</li>
+      <li><code>createElement</code> crée un élément HTML.</li>
+      <li><code>appendChild</code> ajoute un élément dans la page.</li>
+      <li><code>remove</code> supprime un élément.</li>
+      <li><code>localStorage</code> sauvegarde les données.</li>
+      <li><code>JSON.stringify</code> sauvegarde un tableau/objet.</li>
+      <li><code>JSON.parse</code> récupère un tableau/objet.</li>
+      <li>Pour supprimer une ligne précise, on utilise souvent son <code>index</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>17. Afficher / cacher un élément</h2>
+    <p>Pour afficher ou cacher un élément, on peut modifier son style avec JavaScript.</p>
+
+<pre><code>const boite = document.getElementById("boite");
+
+boite.style.display = "block"; // affiche
+boite.style.display = "none";  // cache</code></pre>
+
+    <div class="important">
+      Cette méthode fonctionne très bien pour apprendre, mais dans un vrai projet, on préfère souvent ajouter ou retirer une classe CSS.
+    </div>
+  </section>
+
+  <section>
+    <h2>18. classList.toggle()</h2>
+    <p><code>classList.toggle()</code> permet d’ajouter une classe si elle n’existe pas, ou de l’enlever si elle existe déjà.</p>
+
+<pre><code>const menu = document.getElementById("menu");
+
+menu.classList.toggle("active");</code></pre>
+
+    <p>Exemple avec le CSS :</p>
+
+<pre><code>.menu {
+  display: none;
+}
+
+.menu.active {
+  display: block;
+}</code></pre>
+
+    <div class="important">
+      Si le menu est fermé, <code>toggle("active")</code> l’ouvre.  
+      <br>
+      Si le menu est ouvert, <code>toggle("active")</code> le referme.
+    </div>
+  </section>
+
+  <section>
+    <h2>19. Menu burger</h2>
+    <p>Un menu burger permet d’afficher un menu sur mobile quand on clique sur un bouton.</p>
+
+    <h3>HTML</h3>
+
+<pre><code>&lt;header class="header"&gt;
+  &lt;h1&gt;Mon Portfolio&lt;/h1&gt;
+
+  &lt;button id="menuBtn" class="menu-btn"&gt;☰&lt;/button&gt;
+
+  &lt;nav id="menu" class="menu"&gt;
+    &lt;a href="#"&gt;Accueil&lt;/a&gt;
+    &lt;a href="#"&gt;À propos&lt;/a&gt;
+    &lt;a href="#"&gt;Projets&lt;/a&gt;
+    &lt;a href="#"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+
+    <h3>CSS</h3>
+
+<pre><code>.header {
+  background: #020617;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-btn {
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: white;
+  width: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.menu a {
+  display: block;
+  padding: 15px;
+  color: #020617;
+  text-decoration: none;
+}
+
+.menu.active {
+  display: block;
+}</code></pre>
+
+    <h3>JavaScript</h3>
+
+<pre><code>const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", () => {
+  menu.classList.toggle("active");
+});</code></pre>
+
+    <div class="important">
+      Le bouton ne fait qu’ajouter ou retirer la classe <code>active</code>.  
+      C’est le CSS qui décide si le menu est visible ou caché.
+    </div>
+  </section>
+
+  <section>
+    <h2>20. Changer le symbole du menu burger</h2>
+    <p>On peut afficher <code>☰</code> quand le menu est fermé, et <code>✖</code> quand il est ouvert.</p>
+
+<pre><code>menuBtn.addEventListener("click", () => {
+  menu.classList.toggle("active");
+
+  if (menu.classList.contains("active")) {
+    menuBtn.textContent = "✖";
+  } else {
+    menuBtn.textContent = "☰";
+  }
+});</code></pre>
+
+    <div class="important">
+      <code>classList.contains("active")</code> permet de vérifier si l’élément possède déjà la classe.
+    </div>
+  </section>
+
+  <section>
+    <h2>21. Modal simple</h2>
+    <p>Une modal est une fenêtre qui s’ouvre au-dessus de la page.</p>
+
+    <h3>HTML</h3>
+
+<pre><code>&lt;button id="ouvrirModal"&gt;Ouvrir la modal&lt;/button&gt;
+
+&lt;div id="modal" class="modal"&gt;
+  &lt;div class="modal-content"&gt;
+    &lt;span id="fermer"&gt;X&lt;/span&gt;
+    &lt;h2&gt;Ma modal&lt;/h2&gt;
+    &lt;p&gt;Ceci est une fenêtre modale.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <h3>CSS</h3>
+
+<pre><code>.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  color: #020617;
+  padding: 30px;
+  border-radius: 15px;
+  position: relative;
+}
+
+#fermer {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: red;
+  cursor: pointer;
+  font-weight: bold;
+}</code></pre>
+
+    <h3>JavaScript</h3>
+
+<pre><code>const ouvrirModal = document.getElementById("ouvrirModal");
+const fermer = document.getElementById("fermer");
+const modal = document.getElementById("modal");
+
+ouvrirModal.addEventListener("click", () => {
+  modal.style.display = "flex";
+});
+
+fermer.addEventListener("click", () => {
+  modal.style.display = "none";
+});</code></pre>
+
+    <div class="important">
+      Pour centrer une modal, on utilise souvent <code>display: flex</code>, <code>justify-content: center</code> et <code>align-items: center</code>.
+    </div>
+  </section>
+
+  <section>
+    <h2>22. Fermer une modal en cliquant sur le fond</h2>
+    <p>On peut fermer la modal seulement si l’utilisateur clique sur le fond noir.</p>
+
+<pre><code>modal.addEventListener("click", (event) => {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+});</code></pre>
+
+    <div class="important">
+      <code>event.target === modal</code> veut dire :  
+      <br>
+      “Je ferme seulement si le clic est sur le fond, pas sur le contenu de la modal.”
+    </div>
+  </section>
+
+  <section>
+    <h2>23. Modal avec formulaire</h2>
+    <p>Dans l’exercice des produits, tu as utilisé une modal avec deux inputs : un nom et un prix.</p>
+
+<pre><code>const ouvrirModal = document.getElementById("ouvrirModal");
+const modalProduit = document.getElementById("modalProduit");
+const nomProduit = document.getElementById("nomProduit");
+const prixProduit = document.getElementById("prixProduit");
+const erreur = document.getElementById("erreur");
+const ajouterProduit = document.getElementById("ajouterProduit");
+const annuler = document.getElementById("annuler");
+const listeProduits = document.getElementById("listeProduits");
+const total = document.getElementById("total");
+
+let totalPrix = 0;
+
+ouvrirModal.addEventListener("click", () => {
+  modalProduit.style.display = "flex";
+});
+
+annuler.addEventListener("click", () => {
+  modalProduit.style.display = "none";
+});
+
+ajouterProduit.addEventListener("click", () => {
+  if (nomProduit.value === "" || prixProduit.value === "") {
+    erreur.textContent = "Erreur saisie";
+    return;
+  }
+
+  erreur.textContent = "";
+
+  const nom = nomProduit.value;
+  const prix = Number(prixProduit.value);
+
+  const li = document.createElement("li");
+  const supprimer = document.createElement("button");
+
+  supprimer.textContent = "X";
+  li.textContent = `${nom} - ${prix} € `;
+
+  totalPrix += prix;
+  total.textContent = totalPrix;
+
+  li.appendChild(supprimer);
+  listeProduits.appendChild(li);
+
+  supprimer.addEventListener("click", () => {
+    totalPrix -= prix;
+    total.textContent = totalPrix;
+    li.remove();
+  });
+
+  modalProduit.style.display = "none";
+  nomProduit.value = "";
+  prixProduit.value = "";
+});</code></pre>
+
+    <div class="important">
+      Le <code>return</code> est très important : il arrête la fonction si les champs sont vides.
+    </div>
+  </section>
+
+  <section>
+    <h2>24. Les bases CSS utiles pour tes exercices</h2>
+    <p>Le CSS est souvent difficile au début, car il faut penser à la structure, au placement et aux espacements.</p>
+
+    <h3>Reset de base</h3>
+
+<pre><code>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}</code></pre>
+
+    <h3>Centrer avec Flexbox</h3>
+
+<pre><code>body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</code></pre>
+
+    <h3>Créer une carte</h3>
+
+<pre><code>.card {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}</code></pre>
+
+    <h3>Positionner un bouton X</h3>
+
+<pre><code>.modal-content {
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+}</code></pre>
+
+    <div class="important">
+      À retenir :  
+      <br>
+      Le parent doit être en <code>position: relative</code>.  
+      <br>
+      L’élément à placer précisément peut être en <code>position: absolute</code>.
+    </div>
+  </section>
+
+  <section>
+    <h2>25. Mini-exercices de révision</h2>
+
+    <h3>Exercice 1 : bouton afficher / cacher</h3>
+    <p>Crée un bouton qui affiche ou cache un paragraphe avec <code>classList.toggle()</code>.</p>
+
+<pre><code>&lt;button id="btnToggle"&gt;Afficher / cacher&lt;/button&gt;
+&lt;p id="texte" class="hidden"&gt;Texte secret&lt;/p&gt;</code></pre>
+
+<pre><code>.hidden {
+  display: none;
+}</code></pre>
+
+    <h3>Exercice 2 : menu burger</h3>
+    <p>Crée un header avec un bouton burger. Au clic, le menu doit s’ouvrir et se refermer.</p>
+
+    <h3>Exercice 3 : modal</h3>
+    <p>Crée une modal avec un bouton ouvrir, un bouton fermer, et une fermeture au clic sur le fond noir.</p>
+
+    <h3>Exercice 4 : formulaire produit</h3>
+    <p>Crée un formulaire avec nom + prix, ajoute le produit dans une liste, puis calcule le total.</p>
+
+    <h3>Exercice 5 : localStorage</h3>
+    <p>Améliore l’exercice produit pour sauvegarder les produits dans le navigateur.</p>
+
+    <div class="important">
+      Ordre conseillé :  
+      <br>
+      1. HTML propre  
+      <br>
+      2. CSS simple  
+      <br>
+      3. Récupération des éléments en JS  
+      <br>
+      4. Événements  
+      <br>
+      5. Création dynamique  
+      <br>
+      6. Sauvegarde localStorage
+    </div>
+  </section>
+
+  <section>
+  <h2>26. querySelector() et querySelectorAll()</h2>
+
+  <p>
+    <code>querySelector()</code> permet de récupérer un élément HTML avec une syntaxe proche du CSS.
+  </p>
+
+<pre><code>const titre = document.querySelector("#titre");
+const bouton = document.querySelector(".btn");
+const premierParagraphe = document.querySelector("p");</code></pre>
+
+  <p>
+    <code>querySelectorAll()</code> permet de récupérer plusieurs éléments.
+  </p>
+
+<pre><code>const boutons = document.querySelectorAll(".btn");
+
+boutons.forEach(bouton => {
+  bouton.addEventListener("click", () => {
+    console.log("Bouton cliqué");
+  });
+});</code></pre>
+
+  <div class="important">
+    <strong>À retenir :</strong>
+    <br>
+    <code>querySelector("#id")</code> remplace souvent <code>getElementById("id")</code>.
+    <br>
+    <code>querySelector(".classe")</code> récupère le premier élément qui possède cette classe.
+    <br>
+    <code>querySelectorAll(".classe")</code> récupère tous les éléments qui possèdent cette classe.
+  </div>
+</section>
+
+<section>
+  <h2>27. Formulaire avec submit et preventDefault()</h2>
+
+  <p>
+    Quand on utilise un formulaire HTML, le navigateur recharge la page automatiquement au moment de l’envoi.
+    Pour éviter ce rechargement, on utilise <code>event.preventDefault()</code>.
+  </p>
+
+  <h3>HTML</h3>
+
+<pre><code>&lt;form id="formulaire"&gt;
+  &lt;input type="text" id="nom" placeholder="Nom du produit"&gt;
+  &lt;input type="number" id="prix" placeholder="Prix"&gt;
+  &lt;button type="submit"&gt;Ajouter&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p id="message"&gt;&lt;/p&gt;</code></pre>
+
+  <h3>JavaScript</h3>
+
+<pre><code>const formulaire = document.getElementById("formulaire");
+const nom = document.getElementById("nom");
+const prix = document.getElementById("prix");
+const message = document.getElementById("message");
+
+formulaire.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (nom.value.trim() === "" || prix.value === "") {
+    message.textContent = "Veuillez remplir tous les champs";
+    return;
+  }
+
+  message.textContent = `Produit ajouté : ${nom.value} - ${prix.value} €`;
+
+  nom.value = "";
+  prix.value = "";
+});</code></pre>
+
+  <div class="important">
+    <strong>À retenir :</strong>
+    <br>
+    <code>submit</code> est l’événement naturel d’un formulaire.
+    <br>
+    <code>preventDefault()</code> empêche le rechargement automatique de la page.
+  </div>
+</section>
+
+<section>
+  <h2>28. reduce() pour calculer un total</h2>
+
+  <p>
+    <code>reduce()</code> permet de réduire un tableau à une seule valeur.
+    On l’utilise souvent pour calculer une somme.
+  </p>
+
+<pre><code>const depenses = [
+  { nom: "Courses", montant: 80 },
+  { nom: "Essence", montant: 60 },
+  { nom: "Restaurant", montant: 35 }
+];
+
+const total = depenses.reduce((accumulateur, depense) => {
+  return accumulateur + depense.montant;
+}, 0);
+
+console.log(total);</code></pre>
+
+  <p>Résultat :</p>
+
+<pre><code>175</code></pre>
+
+  <div class="important">
+    <strong>À retenir :</strong>
+    <br>
+    <code>accumulateur</code> représente le total en cours.
+    <br>
+    Le <code>0</code> à la fin est la valeur de départ.
+  </div>
+</section>
+
+<section>
+  <h2>29. sort(), find() et some()</h2>
+
+  <p>
+    Ces méthodes sont très utiles pour rechercher ou organiser des données dans un tableau.
+  </p>
+
+  <h3>sort() : trier un tableau</h3>
+
+<pre><code>const produits = [
+  { nom: "Clavier", prix: 50 },
+  { nom: "Écran", prix: 180 },
+  { nom: "Souris", prix: 25 }
+];
+
+produits.sort((a, b) => a.prix - b.prix);
+
+console.log(produits);</code></pre>
+
+  <h3>find() : trouver un élément</h3>
+
+<pre><code>const produitTrouve = produits.find(produit => produit.nom === "Écran");
+
+console.log(produitTrouve);</code></pre>
+
+  <h3>some() : vérifier si au moins un élément existe</h3>
+
+<pre><code>const existeProduitCher = produits.some(produit => produit.prix > 100);
+
+console.log(existeProduitCher);</code></pre>
+
+  <div class="important">
+    <strong>Résumé simple :</strong>
+    <br>
+    <code>sort()</code> trie les éléments.
+    <br>
+    <code>find()</code> trouve le premier élément qui correspond.
+    <br>
+    <code>some()</code> vérifie si au moins un élément respecte une condition.
+  </div>
+</section>
+
+<section>
+  <h2>30. fetch() et async / await</h2>
+
+  <p>
+    <code>fetch()</code> permet de récupérer des données depuis une API.
+    Comme la réponse peut prendre du temps, on utilise souvent <code>async</code> et <code>await</code>.
+  </p>
+
+<pre><code>async function chargerDonnees() {
+  try {
+    const reponse = await fetch("https://api.exemple.com/produits");
+    const donnees = await reponse.json();
+
+    console.log(donnees);
+  } catch (erreur) {
+    console.log("Erreur :", erreur);
+  }
+}
+
+chargerDonnees();</code></pre>
+
+  <div class="important">
+    <strong>À retenir :</strong>
+    <br>
+    <code>await</code> attend le résultat.
+    <br>
+    <code>try</code> teste le code.
+    <br>
+    <code>catch</code> récupère l’erreur si quelque chose ne fonctionne pas.
+  </div>
+</section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Résumé JavaScript DOM - Exercices de Julien</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const closeToc = document.getElementById("closeToc");
+  const toc = document.getElementById("toc");
+  const overlay = document.getElementById("overlay");
+  const themeBtn = document.getElementById("themeBtn");
+  const tocList = document.getElementById("tocList");
+  const sections = document.querySelectorAll("main section");
+
+  function creerIdDepuisTitre(texte) {
+    return texte
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  sections.forEach((section, index) => {
+    const titre = section.querySelector("h2");
+
+    if (!titre) {
+      return;
+    }
+
+    const id = `cours-${index + 1}-${creerIdDepuisTitre(titre.textContent)}`;
+    section.id = id;
+
+    const lien = document.createElement("a");
+    lien.href = `#${id}`;
+    lien.textContent = titre.textContent;
+
+    lien.addEventListener("click", () => {
+      fermerMenu();
+    });
+
+    tocList.appendChild(lien);
+  });
+
+  function ouvrirMenu() {
+    toc.classList.add("active");
+    overlay.classList.add("active");
+    menuBtn.textContent = "✖ Fermer";
+  }
+
+  function fermerMenu() {
+    toc.classList.remove("active");
+    overlay.classList.remove("active");
+    menuBtn.textContent = "☰ Sommaire";
+  }
+
+  menuBtn.addEventListener("click", () => {
+    if (toc.classList.contains("active")) {
+      fermerMenu();
+    } else {
+      ouvrirMenu();
+    }
+  });
+
+  closeToc.addEventListener("click", fermerMenu);
+  overlay.addEventListener("click", fermerMenu);
+
+  function appliquerTheme(mode) {
+    if (mode === "light") {
+      document.body.classList.add("light-mode");
+      themeBtn.textContent = "🌙 Mode sombre";
+    } else {
+      document.body.classList.remove("light-mode");
+      themeBtn.textContent = "☀️ Mode clair";
+    }
+
+    localStorage.setItem("theme-js-course", mode);
+  }
+
+  const themeSauvegarde = localStorage.getItem("theme-js-course") || "dark";
+  appliquerTheme(themeSauvegarde);
+
+  themeBtn.addEventListener("click", () => {
+    if (document.body.classList.contains("light-mode")) {
+      appliquerTheme("dark");
+    } else {
+      appliquerTheme("light");
+    }
+  });
+
+  const liensSommaire = document.querySelectorAll(".toc-list a");
+
+  window.addEventListener("scroll", () => {
+    let sectionActive = "";
+
+    sections.forEach(section => {
+      const positionSection = section.offsetTop - 160;
+
+      if (window.scrollY >= positionSection) {
+        sectionActive = section.id;
+      }
+    });
+
+    liensSommaire.forEach(lien => {
+      lien.classList.remove("active");
+
+      if (lien.getAttribute("href") === `#${sectionActive}`) {
+        lien.classList.add("active");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

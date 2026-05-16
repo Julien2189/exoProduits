@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Produits</title>
+
+
+</head>
+
+<body>
+
+  <main class="app">
+
+    <div class="header">
+      <h1>Gestionnaire de produits</h1>
+      <p>Ajoute tes produits, leur prix, leur stock, et calcule automatiquement la valeur totale.</p>
+    </div>
+
+    <div class="form">
+      <input id="nomProduit" placeholder="Nom du produit">
+      <input id="prixProduit" placeholder="Prix">
+      <input id="stockProduit" placeholder="Stock">
+    </div>
+
+    <button id="ajouterProduit" class="btn-add">Ajouter le produit</button>
+
+    <div class="stock-card">
+      <p>
+        Valeur totale du stock
+        <strong><span id="totalStock">0</span> €</strong>
+      </p>
+      <span>📦</span>
+    </div>
+
+    <ul id="listeProduits" class="product-list"></ul>
+
+  </main>
+
+  <script>
+    const nomProduit = document.getElementById('nomProduit');
+    const prixProduit = document.getElementById('prixProduit');
+    const stockProduit = document.getElementById('stockProduit');
+
+    const ajouterProduit = document.getElementById('ajouterProduit');
+    const listeProduits = document.getElementById('listeProduits');
+    const totalStock = document.getElementById('totalStock');
+
+    let produits = JSON.parse(localStorage.getItem("produits")) || [];
+
+    afficheProduit();
+
+    ajouterProduit.addEventListener('click', () => {
+      const nom = nomProduit.value.trim();
+      const prix = Number(prixProduit.value.trim());
+      const stock = Number(stockProduit.value.trim());
+
+      if (
+        nom === "" ||
+        prixProduit.value.trim() === "" ||
+        stockProduit.value.trim() === "" ||
+        Number.isNaN(prix) ||
+        Number.isNaN(stock)
+      ) {
+        alert('Saisie incorrecte');
+        nomProduit.value = "";
+        prixProduit.value = "";
+        stockProduit.value = "";
+        return;
+      }
+
+      const nouveauProduit = {
+        nom: nom,
+        prix: prix,
+        stock: stock
+      };
+
+      produits.push(nouveauProduit);
+
+      localStorage.setItem('produits', JSON.stringify(produits));
+
+      nomProduit.value = "";
+      prixProduit.value = "";
+      stockProduit.value = "";
+
+      afficheProduit();
+    });
+
+    function afficheProduit() {
+      let totalDuStock = 0;
+
+      listeProduits.textContent = "";
+      totalStock.textContent = "0";
+
+      if (produits.length === 0) {
+        const message = document.createElement('li');
+        message.classList.add('empty');
+        message.textContent = "Aucun produit enregistré pour le moment.";
+        listeProduits.appendChild(message);
+        return;
+      }
+
+      produits.forEach((element, index) => {
+        const valeurProduit = element.prix * element.stock;
+        totalDuStock += valeurProduit;
+
+        const li = document.createElement('li');
+        li.classList.add('product-item');
+
+        const divInfo = document.createElement('div');
+        divInfo.classList.add('product-info');
+
+        const nom = document.createElement('span');
+        nom.classList.add('product-name');
+        nom.textContent = element.nom;
+
+        const details = document.createElement('span');
+        details.classList.add('product-details');
+        details.innerHTML = `
+          Prix : ${element.prix.toFixed(2)} € | 
+          Stock : ${element.stock} | 
+          Valeur : <span class="product-value">${valeurProduit.toFixed(2)} €</span>
+        `;
+
+        const btn = document.createElement('button');
+        btn.textContent = "X";
+        btn.classList.add('delete-btn');
+
+        divInfo.appendChild(nom);
+        divInfo.appendChild(details);
+
+        li.appendChild(divInfo);
+        li.appendChild(btn);
+
+        listeProduits.appendChild(li);
+
+        btn.addEventListener('click', () => {
+          produits.splice(index, 1);
+          localStorage.setItem('produits', JSON.stringify(produits));
+          afficheProduit();
+        });
+      });
+
+      totalStock.textContent = totalDuStock.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>

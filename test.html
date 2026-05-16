@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            width: 100%;
+        }
+        .modal {
+             display: flex;
+             flex-direction: column;
+             justify-content: center;
+             align-items: center;
+             background-color: rgba(0,0 ,0, 0.6);
+             width: 100%;
+             height: 100vh;
+             opacity: 0;
+             visibility: hidden;
+            pointer-events: none;
+            transition: 1s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition: 1s ease;
+        }
+        .modal-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 300px;
+            height: 300px;
+            border: 1px solid black;
+            background: rgb(70, 70, 198);
+            border-radius: 12px;
+            box-shadow: 10px 10px 5px 5px rgb(31, 125, 121);
+            position: relative;
+        }
+        .fermer {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            
+        }
+
+    </style>
+</head>
+<body>
+    <main class="container">
+        <button id="btn" class="btn">Cliquez-moi</button>
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <button class="fermer" id="fermer">X</button>
+                <h2>Titre</h2>
+                <p>Test Modal</p>
+            </div>
+        </div>
+    </main>
+<script>
+    const modal = document.getElementById('modal') ; 
+    const fermer = document.getElementById('fermer') ;
+    const btn = document.getElementById('btn') ; 
+    const card = document.querySelector('.modal-content') ;
+    btn.addEventListener(('click'), () => {
+        modal.classList.toggle('active');
+    });
+    fermer.addEventListener(('click'),()=>{
+        modal.classList.remove('active') ;
+    });
+
+    card.addEventListener('mousemove',(e)=>{
+        const {left, top , width , height} = card.getBoundingClientRect() ;
+        const x = (e.clientX -left) / width - 0.5 ;
+        const y = (e.clientY - top) / height - 0.5 ;
+        card.style.transform = `
+        perspective(800px)
+        rotateX(${y * -15}deg)
+        rotateY(${x * 15}deg)
+        translateZ(10px)
+        `;
+     });
+     card.addEventListener('mouseleave',()=>{
+        card.style.transform = `perspective(800px) rotateX(0) rotateY(0)` ;
+     });
+</script>
+
+</body>
+</html>
