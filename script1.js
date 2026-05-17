@@ -1,10 +1,14 @@
-const nombres = [1,2,3] ;
-console.log(nombres) ;
+const produits = [
+  { nom: "MacBook", prix: 1200 },
+  { nom: "Souris", prix: 20 },
+  { nom: "Clavier", prix: 50 }
+];
 
-console.log(... nombres) ;
+const recherche = "mac";
 
-const notes = [12,15,18] ;
+const result = produits.filter((produit ,index) => {
+    
+  return produit.nom.toLowerCase().includes(recherche) ;
+});
 
-const copieNotes = [...notes];
-
-console.log(...copieNotes);
+console.log(result);

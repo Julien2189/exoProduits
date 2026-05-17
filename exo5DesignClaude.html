@@ -370,6 +370,54 @@ body > .scanlines {
   #listeProduits li > *:nth-child(4) { display: none; }
 }
 
+#listeProduits li .btn-modifier {
+  width: auto;
+  min-width: 86px;
+  height: 28px;
+  padding: 0 12px;
+
+  background: linear-gradient(135deg, rgba(0,245,255,0.16), rgba(123,47,255,0.22));
+  border: 1px solid rgba(0,245,255,0.45);
+  border-radius: var(--radius-sm);
+
+  color: var(--cyan);
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+#listeProduits li .btn-modifier:hover {
+  background: linear-gradient(135deg, rgba(0,245,255,0.28), rgba(123,47,255,0.35));
+  border-color: var(--cyan);
+  color: white;
+  box-shadow: 0 0 14px rgba(0,245,255,0.25);
+  transform: translateY(-1px);
+}
+
+#listeProduits li .btn-modifier:active {
+  transform: scale(0.96);
+}
+.list-head,
+#listeProduits li {
+  grid-template-columns: 1fr 100px 70px 110px 130px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
   </style>
 </head>
 <body>
@@ -431,6 +479,19 @@ body > .scanlines {
         <div class="stat-value violet" id="categorieDuProduit">—</div>
       </div>
     </div>
+    
+    <section class="card">
+  <p class="card-title">// recherche produit</p>
+
+  <div class="field">
+    <label for="rechercheProduit">Rechercher</label>
+    <input 
+      id="rechercheProduit" 
+      placeholder="Ex : MacBook, souris, clavier..." 
+      autocomplete="off"
+    >
+  </div>
+</section>
 
     <!-- Liste -->
     <div class="list-panel">
@@ -450,116 +511,6 @@ body > .scanlines {
     </div>
 
   </div><!-- /.app -->
-
-  <script>
-    const nomProduit = document.getElementById('nomProduit') ;
-    const prixProduit = document.getElementById('prixProduit') ;
-    const stockProduit = document.getElementById('stockProduit')  ;
-    const categorieProduit = document.getElementById('categorieProduit') ;
-    const categorieDuProduit = document.getElementById('categorieDuProduit') ;
-    const ajouterProduit = document.getElementById('ajouterProduit') ;
-    const listeProduits = document.getElementById('listeProduits') ;
-    const totalStock = document.getElementById('totalStock') ;
-
-    const statTotal = document.getElementById('statTotal') ;
-    const statCount = document.getElementById('statCount') ;
-    const statAvg = document.getElementById('statAvg');
-
-    let produits = [] ;
-    produits = JSON.parse(localStorage.getItem("produits")) || [] ;
-  afficheProduit() ;
-    ajouterProduit.addEventListener(('click') ,() =>{
-        const nom = nomProduit.value.trim() ;
-        const prix = Number(prixProduit.value.trim()) ;
-        const stock = Number(stockProduit.value.trim()) ;
-        const categorie = categorieProduit.value.trim() ;
-
-        if(nomProduit.value.trim() ==="" || prixProduit.value.trim() === "" || 
-         stockProduit.value.trim() === "" ||categorieProduit.value.trim() ==="" || Number.isNaN(Number(prixProduit.value))
-          || Number.isNaN(Number(stockProduit.value)))  
-        {
-          alert('saisi incorrect') ;
-          nomProduit.value = "" , prixProduit.value = "" , stockProduit.value = ""  ,categorieProduit.value = "";
-          return ; 
-        }
-        const nouveauProduit = {
-          nom: nom , 
-          prix: prix , 
-          stock:stock,
-          valeurStock:prix * stock ,
-          categorie:categorie 
-        };
-        produits.push(nouveauProduit);
-        console.log(produits) ;
-        localStorage.setItem('produits',JSON.stringify(produits)) ;
-        afficheProduit() ;
-    });
-    function afficheProduit() {
-        let totalDuStock = 0 ;
-        let total = 0 ;
-
-        listeProduits.textContent = "" ;
-        totalStock.textContent = "";
-        categorieProduit.textContent = ""  ;
-
-        statTotal.textContent = "" ;
-        statCount.textContent= "";
-        statTotal.textContent = "" ; 
-        statAvg.textContent = "" ;
-      categorieDuProduit.textContent = "" ;
-      console.log(produits);
-      //let nom  , prix , stock ;
-      produits.forEach((element,index) => {
-          totalDuStock+= element.prix  * element.stock ;
-          const li = document.createElement('li') ; 
-          li.textContent = `${element.nom} - ${element.prix}€ stock : ${element.stock} valeur stock :${element.prix * element.stock}€ - categorie : ${element.categorie}` ;
-          listeProduits.appendChild(li) ;
-          const btn = document.createElement('button');
-          btn.textContent = "X" ;
-          li.appendChild(btn);
-          totalStock.textContent = totalDuStock;
-        
-          btn.addEventListener(('click') , (e)=>{
-            e.stopPropagation() ;
-            li.remove() ;
-            produits.splice(index,1) ;
-            localStorage.setItem('produits',JSON.stringify(produits)) ;
-
-            afficheProduit();
-          });
-          li.addEventListener(('click') , () =>{
-            statCount.textContent= element.nom ;
-            statTotal.textContent = element.prix * element.stock ; 
-            statAvg.textContent = element.prix  ;
-            categorieDuProduit.textContent = element.categorie ;
-
-            const modifier = document.createElement('button') ;
-            modifier.textContent = "Modifier" ;
-            li.appendChild(modifier)
-            
-            modifier.addEventListener(('click') , (event)=>{ 
-              event.stopPropagation() ;
-
-             
-                nomProduit.value  = element.nom;
-                prixProduit.value = String(element.prix) ;
-                stockProduit.value = String(element.stock) ;
-                categorieProduit.value =  element.categorie ;
-                
-           // li.remove() ;
-            produits.splice(index,1) ;
-            localStorage.setItem('produits',JSON.stringify(produits)) ;
-             // afficheProduit() ;
-         
-
-
-            }) ;
-            });
-       });
-     
-
-     
-    }
-  </script>
+<script src="script.js"></script>
 </body>
 </html>
