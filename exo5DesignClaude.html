@@ -404,6 +404,10 @@ body > .scanlines {
           <label for="stockProduit">Stock</label>
           <input id="stockProduit" placeholder="0" type="number" min="0" step="1" autocomplete="off">
         </div>
+        <div class="field">
+          <label for="categorieProduit">Catégorie</label>
+          <input id="categorieProduit" placeholder="Ex : Informatique" autocomplete="off">
+        </div>
       </div>
       <button id="ajouterProduit">Ajouter au stock</button>
     </section>
@@ -421,6 +425,10 @@ body > .scanlines {
       <div class="stat">
         <div class="stat-label">Prix moyen</div>
         <div class="stat-value violet" id="statAvg">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">categorie</div>
+        <div class="stat-value violet" id="categorieDuProduit">—</div>
       </div>
     </div>
 
@@ -447,10 +455,12 @@ body > .scanlines {
     const nomProduit = document.getElementById('nomProduit') ;
     const prixProduit = document.getElementById('prixProduit') ;
     const stockProduit = document.getElementById('stockProduit')  ;
-
+    const categorieProduit = document.getElementById('categorieProduit') ;
+    const categorieDuProduit = document.getElementById('categorieDuProduit') ;
     const ajouterProduit = document.getElementById('ajouterProduit') ;
     const listeProduits = document.getElementById('listeProduits') ;
     const totalStock = document.getElementById('totalStock') ;
+
     const statTotal = document.getElementById('statTotal') ;
     const statCount = document.getElementById('statCount') ;
     const statAvg = document.getElementById('statAvg');
@@ -462,18 +472,22 @@ body > .scanlines {
         const nom = nomProduit.value.trim() ;
         const prix = Number(prixProduit.value.trim()) ;
         const stock = Number(stockProduit.value.trim()) ;
+        const categorie = categorieProduit.value.trim() ;
+
         if(nomProduit.value.trim() ==="" || prixProduit.value.trim() === "" || 
-         stockProduit.value.trim() === "" || Number.isNaN(Number(prixProduit.value))
+         stockProduit.value.trim() === "" ||categorieProduit.value.trim() ==="" || Number.isNaN(Number(prixProduit.value))
           || Number.isNaN(Number(stockProduit.value)))  
         {
           alert('saisi incorrect') ;
-          nomProduit.value = "" , prixProduit.value = "" , stockProduit.value = "" ;
+          nomProduit.value = "" , prixProduit.value = "" , stockProduit.value = ""  ,categorieProduit.value = "";
           return ; 
         }
         const nouveauProduit = {
           nom: nom , 
           prix: prix , 
-          stock:stock 
+          stock:stock,
+          valeurStock:prix * stock ,
+          categorie:categorie 
         };
         produits.push(nouveauProduit);
         console.log(produits) ;
@@ -483,18 +497,22 @@ body > .scanlines {
     function afficheProduit() {
         let totalDuStock = 0 ;
         let total = 0 ;
+
         listeProduits.textContent = "" ;
         totalStock.textContent = "";
+        categorieProduit.textContent = ""  ;
+
         statTotal.textContent = "" ;
         statCount.textContent= "";
-            statTotal.textContent = "" ; 
-            statAvg.textContent = "" ;
+        statTotal.textContent = "" ; 
+        statAvg.textContent = "" ;
+      categorieDuProduit.textContent = "" ;
       console.log(produits);
       //let nom  , prix , stock ;
       produits.forEach((element,index) => {
           totalDuStock+= element.prix  * element.stock ;
           const li = document.createElement('li') ; 
-          li.textContent = `${element.nom} - ${element.prix}€ stock : ${element.stock} valeur stock :${element.prix * element.stock}€` ;
+          li.textContent = `${element.nom} - ${element.prix}€ stock : ${element.stock} valeur stock :${element.prix * element.stock}€ - categorie : ${element.categorie}` ;
           listeProduits.appendChild(li) ;
           const btn = document.createElement('button');
           btn.textContent = "X" ;
@@ -513,7 +531,30 @@ body > .scanlines {
             statCount.textContent= element.nom ;
             statTotal.textContent = element.prix * element.stock ; 
             statAvg.textContent = element.prix  ;
-           });
+            categorieDuProduit.textContent = element.categorie ;
+
+            const modifier = document.createElement('button') ;
+            modifier.textContent = "Modifier" ;
+            li.appendChild(modifier)
+            
+            modifier.addEventListener(('click') , (event)=>{ 
+              event.stopPropagation() ;
+
+             
+                nomProduit.value  = element.nom;
+                prixProduit.value = String(element.prix) ;
+                stockProduit.value = String(element.stock) ;
+                categorieProduit.value =  element.categorie ;
+                
+           // li.remove() ;
+            produits.splice(index,1) ;
+            localStorage.setItem('produits',JSON.stringify(produits)) ;
+             // afficheProduit() ;
+         
+
+
+            }) ;
+            });
        });
      
 
